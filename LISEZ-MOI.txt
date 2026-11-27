@@ -1,0 +1,35 @@
+OUINON — BOUTIQUE EN LIGNE
+==========================
+
+CONTENU
+- index.html : boutique OuiNon (site responsive, catalogue, recherche, panier, passage de commande et espace administrateur).
+- supabase_setup.sql : règles de sécurité et fonction de commande pour la base existante.
+
+IMPORTANT : LE SITE N'EST PAS ENCORE PUBLIÉ SUR INTERNET.
+Ce dossier contient les fichiers du site. Il faut encore les publier sur un hébergeur et vérifier la configuration de Supabase.
+
+BASE DE DONNÉES EXISTANTE
+Le site est préconfiguré pour le projet Supabase déjà utilisé dans votre précédent site.
+Il réutilise les tables : products, orders, profiles.
+Il appelle la fonction SQL : place_food_market_order.
+Ne recréez pas les tables si elles existent déjà.
+
+MISE EN SERVICE
+1. Ouvrir le tableau de bord Supabase du projet existant.
+2. Vérifier que les tables products, orders et profiles existent.
+3. Vérifier que les règles RLS et la fonction place_food_market_order ont déjà été installées. Si oui, ne pas réexécuter le SQL.
+4. Si elles n'ont pas été installées, examiner supabase_setup.sql puis l'exécuter dans Supabase > SQL Editor.
+5. Créer un utilisateur dans Authentication > Users.
+6. Dans public.profiles, attribuer role = 'admin' au profil correspondant à l'UID de cet utilisateur. Ne partagez jamais votre mot de passe.
+7. Ouvrir index.html pour tester localement, ou publier le dossier sur un hébergeur HTTPS.
+8. Se connecter par le bouton Admin et ajouter les articles, prix, stocks, descriptions et images.
+
+À FINALISER AVANT OUVERTURE AU PUBLIC
+- Ajouter un numéro WhatsApp/téléphone et les informations de livraison.
+- Ajouter les vrais articles et leurs images.
+- Tester une commande complète et les statuts depuis un compte administrateur.
+- Configurer un prestataire de paiement Mobile Money si vous souhaitez encaisser en ligne. Le site ne prélève pas d'argent automatiquement.
+- Vérifier les politiques RLS dans Supabase avant la mise en production.
+
+SÉCURITÉ
+La clé présente dans index.html est une clé publique publishable destinée au navigateur. N'ajoutez jamais une clé service_role dans le code du site.
